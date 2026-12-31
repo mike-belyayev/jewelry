@@ -1,0 +1,27 @@
+partdown 3
+part "Locking ear wire" {
+  // Nickel-free alloy. Typical figures: confirm them with the caster.
+  // why: the user chose 585 yellow gold.
+  material "14k yellow gold (585), nickel-free" (density: 13100 kg/m3, modulus: 90 GPa, poisson: 0.4, yield: 300 MPa)
+  color "#e6bd63"
+  made by form then grind as "Bent wire, polished"
+  or made by form then grind then coat as "Bent wire, polished, gold plated", material "Gold-plated sterling silver" (density: 10360 kg/m3, modulus: 76 GPa, poisson: 0.37, yield: 120 MPa)
+  or made by form then grind, material "18k yellow gold" (density: 15500 kg/m3)
+
+  param wire = 0.8 mm in 0.7..0.9 mm "Wire diameter"
+  param rise = 24 mm in 20..30 mm "Height above the ring"
+
+  let h = rise / 24 mm
+
+  // One wire. The back leg goes through the ear and springs into the small hook at the bottom.
+  // The round loop at the front holds the pendant's ring. Its neck is narrower than the ring's metal,
+  // so the ring is meant to stay on whether the back is latched or open. Bend the loop closed after threading the ring on.
+  // why: the user chose this kidney-shaped locking wire, from a photo, and the link must not come off it.
+  body = tube(along: spline([[0, 8.0 mm, -1.8 mm], [0, 7.35 mm, -0.1 mm], [0, 7.2 mm, 1.6 mm], [0, 7.6 mm, 4.6 mm * h], [0, 8.9 mm, 10 mm * h], [0, 9.9 mm, 15.5 mm * h], [0, 9.6 mm, 20 mm * h], [0, 7.7 mm, 23.2 mm * h], [0, 4.6 mm, 24.4 mm * h], [0, 1.4 mm, 23.0 mm * h], [0, -0.5 mm, 19.6 mm * h], [0, -0.6 mm, 15.5 mm * h], [0, 0.5 mm, 10 mm * h], [0, 1.7 mm, 6.2 mm * h], [0, 1.95 mm, 4.6 mm * h], [0, 1.5 mm, 3.72 mm], [0, 0.671 mm, 3.157 mm], [0, 0, 3.3 mm], [0, -0.671 mm, 3.157 mm], [0, -1.226 mm, 2.754 mm], [0, -1.569 mm, 2.16 mm], [0, -1.641 mm, 1.478 mm], [0, -1.429 mm, 0.825 mm], [0, -0.97 mm, 0.315 mm], [0, -0.343 mm, 0.036 mm], [0, 0.343 mm, 0.036 mm], [0, 0.97 mm, 0.315 mm], [0, 1.429 mm, 0.825 mm], [0, 1.641 mm, 1.478 mm], [0, 2.15 mm, 2.42 mm], [0, 3.1 mm, 2.6 mm], [0, 4.5 mm, 2.6 mm], [0.3 mm, 5.7 mm, 2.3 mm], [1.0 mm, 6.85 mm, 1.8 mm], [0.95 mm, 7.85 mm, 1.5 mm], [0.1 mm, 8.35 mm, 1.4 mm], [-1.0 mm, 8.15 mm, 1.4 mm], [-2.1 mm, 7.75 mm, 1.45 mm]]), d: wire)
+
+  // Rounds both ends, above all the tip that goes through the ear.
+  round_tip = fillet(edges(body.start) + edges(body.end), wire * 0.4)
+
+  // Where the pendant's ring rests.
+  frame seat = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+}

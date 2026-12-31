@@ -1,0 +1,4 @@
+*.obj -diff
+*.step -diff
+*.dxf -diff
+*.min.js -diff

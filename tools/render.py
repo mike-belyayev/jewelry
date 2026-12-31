@@ -33,6 +33,5 @@ def shot(fn,parts,res=(1200,1200),dist=30,spp=96,z=2.75):
     cam((0,-dist,z),(0,0,z),125); s.render.filepath=str(ROOT/"renders"/fn); s.render.image_settings.file_format="JPEG"; s.render.image_settings.quality=90; bpy.ops.render.render(write_still=True)
 if __name__=="__main__":
     spp=int(sys.argv[1]) if len(sys.argv)>1 else 96
-    if len(sys.argv)>2: shot("test.jpg",[("hearts",-1.95,13),("hearts",1.95,-10)],res=(600,600),spp=spp); sys.exit()
-    for n in("hearts","stars"):
+    for n in (sys.argv[2:] or ("hearts","stars")):
         shot(f"{n}-front.jpg",[(n,-1.95,13),(n,1.95,-10)],spp=spp); shot(f"{n}-back.jpg",[(n,-1.95,180+13),(n,1.95,180-10)],spp=spp)

@@ -1,0 +1,84 @@
+{
+ "sizes": [
+  28,
+  30,
+  32,
+  35,
+  38,
+  40
+ ],
+ "density": {
+  "375": 11.2,
+  "500": 12.0,
+  "585": 13.1,
+  "750": 15.5,
+  "916": 17.7,
+  "925": 10.36
+ },
+ "designs": {
+  "hearts": {
+   "28": {
+    "volume_mm3": 491.767,
+    "height_mm": 55.2,
+    "open_pct": 51
+   },
+   "30": {
+    "volume_mm3": 528.09,
+    "height_mm": 57.2,
+    "open_pct": 54
+   },
+   "32": {
+    "volume_mm3": 565.641,
+    "height_mm": 59.2,
+    "open_pct": 56
+   },
+   "35": {
+    "volume_mm3": 622.312,
+    "height_mm": 62.2,
+    "open_pct": 59
+   },
+   "38": {
+    "volume_mm3": 679.215,
+    "height_mm": 65.2,
+    "open_pct": 62
+   },
+   "40": {
+    "volume_mm3": 717.257,
+    "height_mm": 67.2,
+    "open_pct": 64
+   }
+  },
+  "stars": {
+   "28": {
+    "volume_mm3": 492.391,
+    "height_mm": 55.2,
+    "open_pct": 50
+   },
+   "30": {
+    "volume_mm3": 530.341,
+    "height_mm": 57.2,
+    "open_pct": 53
+   },
+   "32": {
+    "volume_mm3": 568.397,
+    "height_mm": 59.2,
+    "open_pct": 56
+   },
+   "35": {
+    "volume_mm3": 625.653,
+    "height_mm": 62.2,
+    "open_pct": 59
+   },
+   "38": {
+    "volume_mm3": 683.116,
+    "height_mm": 65.2,
+    "open_pct": 62
+   },
+   "40": {
+    "volume_mm3": 721.572,
+    "height_mm": 67.2,
+    "open_pct": 64
+   }
+  }
+ }
+}

@@ -1,0 +1,19 @@
+partdown 3
+assembly "Maple leaf earring options" {
+  param gap = 52 mm in 36..60 mm "Spacing"
+
+  use hearts_wire = part("earwire.part")
+  use hearts = part("hearts.part")
+  use stars_wire = part("earwire.part")
+  use stars = part("stars.part")
+
+  // Two versions side by side, to compare.
+  frame left_place = place(origin: [-gap / 2, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+  frame right_place = place(origin: [gap / 2, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+  joint left_spot = fixed(left_place, hearts_wire.seat, same_way: true)
+  joint right_spot = fixed(right_place, stars_wire.seat, same_way: true)
+
+  // Each pendant swings on its ear wire.
+  joint hearts_swing = revolute(hearts_wire.seat, hearts.hang, same_way: true, limit: -35..35 deg)
+  joint stars_swing = revolute(stars_wire.seat, stars.hang, same_way: true, limit: -35..35 deg)
+}

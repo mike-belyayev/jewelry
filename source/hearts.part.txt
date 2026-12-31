@@ -1,0 +1,70 @@
+partdown 3
+part "Two hearts hoop" {
+  // Nickel-free alloy. Typical figures: confirm them with the caster.
+  // why: the user chose 585 yellow gold.
+  material "14k yellow gold (585), nickel-free" (density: 13100 kg/m3, modulus: 90 GPa, poisson: 0.4, yield: 190 MPa)
+  color "#e6bd63"
+  made by cast then grind as "Lost-wax casting, polished"
+  or made by cast then grind then coat as "Lost-wax casting, polished, gold plated", material "Gold-plated sterling silver" (density: 10360 kg/m3, modulus: 76 GPa, poisson: 0.37, yield: 120 MPa)
+  or made by cast as "Solid 18k gold casting", material "18k yellow gold" (density: 15500 kg/m3)
+
+  param hoop_d = 30 mm in 24..45 mm "Hoop diameter"
+  param hoop_w = 1.7 mm in 1.4..2.5 mm "Hoop width"
+  param line_w = 1.15 mm in 1..1.6 mm "Line width"
+  param art_w = 0.95 mm in 0.9..1.2 mm "Inner line width"
+  param thick = 1.5 mm in 1.2..2 mm "Thickness"
+
+  let mid_r = (hoop_d - hoop_w) / 2
+  param ring_hole = 2.2 mm in 2..3 mm "Link ring hole"
+  param ring_w = 1.2 mm in 1.1..1.8 mm "Link ring width"
+  let ring_z = hoop_d / 2 + ring_hole / 2 + ring_w - 0.5 mm
+
+  // Sizes the leaf and what's inside it with the hoop.
+  let k = mid_r / 14.15 mm
+
+  // The Canadian flag's leaf, traced from a picture of it. Its top and four side tips meet the hoop.
+  // why: the user wants the leaf exactly as on the flag, so scale it evenly and never stretch it.
+  let leaf_points = [[-0.7 mm * k, -16.15 mm * k], [-0.44 mm * k, -8.76 mm * k], [-7.66 mm * k, -10.16 mm * k], [-6.39 mm * k, -7.49 mm * k], [-13.99 mm * k, -1.42 mm * k], [-11.81 mm * k, -0.96 mm * k], [-13.47 mm * k, 4.2 mm * k], [-8.97 mm * k, 3.01 mm * k], [-8.08 mm * k, 5.32 mm * k], [-3.63 mm * k, 0.31 mm * k], [-5.65 mm * k, 10.32 mm * k], [-2.66 mm * k, 8.6 mm * k], [0 mm, 14.07 mm * k], [2.66 mm * k, 8.6 mm * k], [5.65 mm * k, 10.32 mm * k], [3.63 mm * k, 0.31 mm * k], [8.08 mm * k, 5.32 mm * k], [8.97 mm * k, 3.01 mm * k], [13.47 mm * k, 4.2 mm * k], [11.81 mm * k, -0.96 mm * k], [13.99 mm * k, -1.42 mm * k], [6.39 mm * k, -7.49 mm * k], [7.66 mm * k, -10.16 mm * k], [0.44 mm * k, -8.76 mm * k], [0.7 mm * k, -16.15 mm * k]]
+  // Crisp points, just blunt enough for skin, and tighter inner corners.
+  let leaf_corners = [0 mm, 0.47 mm * k, 0.1 mm, 0.64 mm * k, 0.1 mm, 0.43 mm * k, 0.1 mm, 0.42 mm * k, 0.1 mm, 0.46 mm * k, 0.1 mm, 0.46 mm * k, 0.1 mm, 0.46 mm * k, 0.1 mm, 0.46 mm * k, 0.1 mm, 0.42 mm * k, 0.1 mm, 0.43 mm * k, 0.1 mm, 0.64 mm * k, 0.1 mm, 0.47 mm * k, 0 mm]
+
+  // Two hearts.
+  // Both fill the wide lower half of the leaf, and its top lobe stays open.
+  // The larger one is on the left, and the smaller sits a bit higher on the right.
+  // They join each other and the leaf only where their own outlines touch.
+  // The link ring is one piece with the hoop, so there is no thin joint to wear or open.
+  // why: the user wants both whole and easy to recognize, below the leaf's top, the smaller one higher and tilted for a natural look, no added bars, flat polished sides and a small link ring.
+  // Openings narrower than 0.9 mm are filled at every size, since they would clog in casting and polishing.
+  sketch frame_plan on xz {
+    hoop = circle(r: mid_r + hoop_w / 2) - circle(r: mid_r - hoop_w / 2)
+    leaf = polygon(leaf_points, corner: leaf_corners) & circle(r: mid_r)
+    lower = circle(center: [-1.89 mm * k, -1.61 mm * k], r: 2.73 mm * k) + circle(center: [-6.87 mm * k, -0.82 mm * k], r: 2.73 mm * k) + polygon([[-5.56 mm * k, -8.68 mm * k], [-0.05 mm * k, -3.62 mm * k], [-1.89 mm * k, -1.61 mm * k], [-6.87 mm * k, -0.82 mm * k], [-9.25 mm * k, -2.16 mm * k]])
+    upper = circle(center: [6.25 mm * k, -0.38 mm * k], r: 2.27 mm * k) + circle(center: [2.22 mm * k, -1.56 mm * k], r: 2.27 mm * k) + polygon([[6.01 mm * k, -7.01 mm * k], [8.36 mm * k, -1.23 mm * k], [6.25 mm * k, -0.38 mm * k], [2.22 mm * k, -1.56 mm * k], [0.91 mm * k, -3.42 mm * k]])
+    // Softens the hearts' points.
+    lower_soft = offset(offset(lower, -0.25 mm), 0.25 mm)
+    upper_soft = offset(offset(upper, -0.25 mm), 0.25 mm)
+    inside = (lower_soft - offset(lower_soft, -art_w) - upper_soft) + (upper_soft - offset(upper_soft, -art_w))
+    link_ring = circle(center: [0, ring_z], r: ring_hole / 2 + ring_w)
+    joined = hoop + (leaf - offset(leaf, -line_w)) + (inside & leaf) + link_ring
+    solid = circle(r: mid_r + hoop_w / 2) + link_ring
+    gaps = circle(r: mid_r - hoop_w / 2) - joined
+    wide = offset(offset(gaps, -0.45 mm), 0.45 mm)
+    open_area = offset(wide, 0.8 mm) & gaps
+    filled = solid - open_area
+    outline = offset(offset(filled, 0.12 mm), -0.12 mm)
+  }
+  plate = extrude(frame_plan, thick, both: true)
+
+  // Breaks the sharp edges, so the flat faces stay crisp but feel smooth.
+  soft_edges = fillet(edges(plate.front + plate.back), 0.1 mm)
+
+  // The hole that hangs on the ear wire.
+  sketch ring_plan on xz { hole = circle(center: [0, ring_z], r: ring_hole / 2) }
+  ring_hole_cut = cut(ring_plan, both: true)
+
+  // Rounds the hole's edges, so the ring rolls on the wire instead of cutting into it.
+  ring_ease = fillet(edges(ring_hole_cut.walls), 0.4 mm)
+
+  // Where the ring rests on the ear wire, with a little play.
+  frame hang = place(origin: [0, 0, ring_z + ring_hole / 2 - 0.5 mm], z: [0, 1, 0], x: [1, 0, 0])
+}

@@ -75,15 +75,15 @@ def flatpng(L,fn):
     ax.add_patch(patch(L,fc="k",ec="none",lw=0)); f.savefig(fn,dpi=1200,transparent=False,facecolor="w"); plt.close(f)
 NAMES={"hearts":("Maple leaf, two hearts","Кленовый лист, два сердца"),"stars":("Maple leaf, two stars","Кленовый лист, две звезды")}
 def drawing(name,size,L,wire,g,stem):
-    S=2.6 if size<=32 else 2.3; f=plt.figure(figsize=(297/25.4,210/25.4)); ax=f.add_axes([0,0,1,1]); ax.set_xlim(0,297); ax.set_ylim(0,210); ax.axis("off")
+    S=2.6 if size<=32 else 2.3; Y=120 if size<=32 else 128; f=plt.figure(figsize=(297/25.4,210/25.4)); ax=f.add_axes([0,0,1,1]); ax.set_xlim(0,297); ax.set_ylim(0,210); ax.axis("off")
     ax.add_patch(plt.Rectangle((8,8),281,194,fill=False,lw=.8))
     dz=-(size/2+2.4); tr=lambda ox,oy:(lambda a,b:(ox+a*S,oy+b*S))
-    A=tr(80,120); B=tr(176,120)
+    A=tr(80,Y); B=tr(176,Y)
     ax.add_patch(patch([[A(a,b+dz) for a,b in l] for l in L],fc="#ead9a8",ec="k",lw=.7))
     m=[e for e in wire]
     for ox,ax0 in((80,0),(176,1)):
         t=trimesh.Trimesh(*m,process=True); 
-        q=t.vertices[:,[ax0,2]]; tri=q[t.faces]*S+np.array([ox,120])
+        q=t.vertices[:,[ax0,2]]; tri=q[t.faces]*S+np.array([ox,Y])
         from shapely.geometry import Polygon; from shapely.ops import unary_union
         u=unary_union([Polygon(x).buffer(.004) for x in tri if abs(np.cross(np.append(x[1]-x[0],0),np.append(x[2]-x[0],0))[2])>1e-6])
         for p in (u.geoms if hasattr(u,"geoms") else [u]): ax.add_patch(patch([list(p.exterior.coords)]+[list(i.coords) for i in p.interiors],fc="#ead9a8",ec="k",lw=.6))
@@ -99,7 +99,7 @@ def drawing(name,size,L,wire,g,stem):
     wz=m[0][:,2].max(); X=B(11,0)[0]+8; dim((X,B(0,wz)[1]),(X,B(0,zb)[1]),f"{wz-zb:.1f}",4,True)
     ax.text(80,196,"Front / Вид спереди",ha="center",fontsize=9); ax.text(182,196,"Side / Вид сбоку",ha="center",fontsize=9)
     en,ru=NAMES[name]
-    rows=[(en,ru),("Material","Материал"),("","585 (14K), Ni-free / без никеля"),("Weight, 1 pc, with lock","Масса 1 шт. с замком"),("",f"585: {g['585']:.2f} g · 750: {g['750']:.2f} g · 925: {g['925']:.2f} g"),("Hoop width / Ширина кольца","1.7 mm"),("Leaf line / Линия листа","1.15 mm"),("Inner line / Внутр. линия","0.95 mm"),("Link ring / Ушко","Ø 4.6, hole/отв. Ø 2.2 mm"),("Lock wire / Проволока замка","Ø 0.8 mm"),("Finish / Отделка","both faces flat, mirror polish"),("","обе стороны плоские, зеркальная полировка"),("Edges / Кромки","R 0.15 mm")]
+    rows=[(en,ru),("Material","Материал"),("","585 (14K), Ni-free / без никеля"),("Weight, 1 pc, with lock","Масса 1 шт. с замком"),("",f"585: {g['585']:.2f} g · 750: {g['750']:.2f} g · 925: {g['925']:.2f} g"),("Hoop width / Ширина кольца","1.7 mm"),("Leaf line / Линия листа","1.15 mm"),("Inner line / Внутр. линия","0.95 mm"),("Link ring / Ушко","Ø 4.6, hole/отв. Ø 2.2 mm"),("Lock wire / Проволока замка","Ø 0.8 mm"),("Finish / Отделка","both faces flat, mirror polish"),("","обе стороны плоские, зеркальная полировка"),("Edges / Кромки","R 0.1 mm")]
     yy=188
     for a,b in rows:
         if a and not b.startswith("Мас") and b!="Материал" and (a,b)!=rows[0]: ax.text(228,yy,a,fontsize=6.6,color="#444"); yy-=4; ax.text(228,yy,b,fontsize=7.4); yy-=6
