@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Maple leaf earrings</title><meta name="description" content="Maple leaf gold earrings: 3D models, drawings, weights and gold prices for jewelers.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='18' r='11' fill='none' stroke='%23b98521' stroke-width='3'/%3E%3Ccircle cx='16' cy='5' r='2.5' fill='none' stroke='%23b98521' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<header class="wrap top"><div><h1 data-t="title">Maple leaf earrings</h1><p data-t="lead"></p></div>
+<div class="seg lang" role="group" data-label="language"><button type="button" data-lang="en" lang="en">EN</button><button type="button" data-lang="ru" lang="ru">РУ</button></div></header>
+<nav class="wrap tabs" role="tablist" data-label="designs"><button type="button" role="tab" id="tab-hearts" data-design="hearts" aria-controls="panel" data-t="hearts"></button><button type="button" role="tab" id="tab-stars" data-design="stars" aria-controls="panel" data-t="stars"></button></nav>
+<main id="panel" role="tabpanel">
+<section class="wrap work">
+ <div id="stage"><canvas id="view" role="img" data-label="viewer"></canvas><p class="hint" data-t="drag"></p><p class="fail" data-t="failed"></p>
+  <div class="seg faces" role="group" data-label="views"><button type="button" data-face="front" data-t="front"></button><button type="button" data-face="side" data-t="side"></button><button type="button" data-face="back" data-t="back"></button></div></div>
+ <div class="set">
+  <div class="field"><span class="lab" data-t="size"></span><div class="seg six" id="sizes" role="group" data-label="size"></div><small id="sizeNote"></small></div>
+  <div class="two"><label class="field"><span class="lab" data-t="metal"></span><select id="alloy"></select></label><label class="field"><span class="lab" data-t="currency"></span><select data-cur></select></label></div>
+  <div class="field"><span class="lab" data-t="count"></span><div class="seg" id="qty" role="group" data-label="count"></div></div>
+  <dl aria-live="polite"><div class="big"><dt data-t="weight"></dt><dd id="weight">—</dd></div><div class="big"><dt data-t="value"></dt><dd id="value">—</dd></div><div><dt data-t="height"></dt><dd id="height">—</dd></div><div><dt data-t="open"></dt><dd id="open">—</dd></div></dl>
+  <small data-t="estimate"></small>
+ </div>
+</section>
+<section class="wrap"><h2 data-t="files"></h2><p data-t="filesNote"></p>
+ <div class="cols"><div><h3 data-t="three"></h3><ul class="files" id="files3d"></ul></div><div><h3 data-t="flat"></h3><ul class="files" id="files2d"></ul></div></div>
+ <a class="sheet" id="sheetLink"><img id="sheet" width="2338" height="1653" loading="lazy" alt=""></a></section>
+<section class="wrap"><h2 data-t="photos"></h2><div class="cols ph"><figure><img id="ph-front" width="1200" height="1200" loading="lazy" alt=""><figcaption data-t="front"></figcaption></figure><figure><img id="ph-back" width="1200" height="1200" loading="lazy" alt=""><figcaption data-t="back"></figcaption></figure></div><p data-t="photoNote"></p></section>
+<section class="wrap"><h2 data-t="notes"></h2><ul class="notes"><li data-t="n1"></li><li data-t="n2"></li><li data-t="n3"></li><li data-t="n4"></li></ul></section>
+</main>
+<section class="wrap" id="gold"><h2 data-t="gold"></h2><div class="bar"><p id="stamp"></p><button type="button" id="refresh" data-t="refresh"></button></div>
+ <div class="cols"><div><label class="inline"><span data-t="currency"></span> <select data-cur></select></label><table id="probes"><thead><tr><th scope="col" data-t="probe"></th><th scope="col" data-t="karat"></th><th scope="col" data-t="purity"></th><th scope="col" data-t="perg"></th></tr></thead><tbody></tbody></table></div>
+ <div><h3 data-t="world"></h3><table id="fx"><thead><tr><th scope="col" data-t="cur"></th><th scope="col">585</th><th scope="col">750</th><th scope="col">999</th><th scope="col" data-t="oz"></th></tr></thead><tbody></tbody></table></div></div>
+ <small data-t="priceNote"></small></section>
+<footer class="wrap"><small data-t="source"></small> <a href="https://mike-belyayev.com">mike-belyayev.com</a></footer>
+<script type="module" src="app.min.js"></script></body></html>
