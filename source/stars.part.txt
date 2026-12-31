@@ -48,7 +48,7 @@ part "Two stars hoop" {
     wide = offset(offset(gaps, -0.35 mm), 0.35 mm)
     open_area = offset(wide, 0.8 mm) & gaps
     filled = solid - open_area
-    outline = offset(offset(filled, 0.12 mm), -0.12 mm)
+    outline = offset(offset(filled, 0.25 mm), -0.25 mm)
   }
   plate = extrude(frame_plan, thick, both: true)
 
