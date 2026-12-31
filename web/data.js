@@ -4,7 +4,7 @@ export const PROBES = [[375, "9K"], [417, "10K"], [500, "12K"], [583, "14K", "p5
 export const T = {
   en: {
     title: "Maple leaf earrings", lead: "Two designs with files for a jeweler. Pick a size and a metal, then download what you need.",
-    designs: "Designs", hearts: "Two hearts", stars: "Two stars", front: "Front", back: "Back", side: "Side", views: "View", viewer: "3D model. Drag to turn it.", drag: "Drag to turn, pinch to zoom", failed: "The 3D view couldn't load. The files below still work.",
+    designs: "Designs", hearts: "Two hearts", stars: "Two stars", front: "Front", back: "Back", side: "Side", views: "View", expand: "Open full screen", collapse: "Close full screen", viewer: "3D model. Drag to turn it.", drag: "Drag to turn, pinch to zoom", failed: "The 3D view couldn't load. The files below still work.",
     size: "Ring size, mm", coin: "The same width as a Canadian $2 coin (28 mm).", coin2: "A Canadian $2 coin is 28 mm wide.", metal: "Metal", count: "Weigh", one: "One", pair: "A pair", currency: "Currency", language: "Language",
     weight: "Weight with lock", value: "Metal value", height: "Total height", open: "Open area", g: "g", mm: "mm",
     estimate: "Weight is calculated from the 3D model, without casting waste. The metal value is not the price of a finished earring: casting, polishing, labor and markup come on top.",
@@ -21,7 +21,7 @@ export const T = {
   },
   ru: {
     title: "Серьги «Кленовый лист»", lead: "Две модели для ювелира. Выберите размер и пробу, затем скачайте файлы.",
-    designs: "Модели", hearts: "Два сердца", stars: "Две звезды", front: "Спереди", back: "Сзади", side: "Сбоку", views: "Вид", viewer: "3D-модель. Потяните, чтобы повернуть.", drag: "Потяните, чтобы повернуть. Сведите пальцы для масштаба", failed: "3D-модель не загрузилась. Файлы ниже доступны.",
+    designs: "Модели", hearts: "Два сердца", stars: "Две звезды", front: "Спереди", back: "Сзади", side: "Сбоку", views: "Вид", expand: "На весь экран", collapse: "Закрыть полный экран", viewer: "3D-модель. Потяните, чтобы повернуть.", drag: "Потяните, чтобы повернуть. Сведите пальцы для масштаба", failed: "3D-модель не загрузилась. Файлы ниже доступны.",
     size: "Диаметр кольца, мм", coin: "Как канадская монета 2 доллара (28 мм).", coin2: "Канадская монета 2 доллара: 28 мм.", metal: "Металл", count: "Вес", one: "Одна", pair: "Пара", currency: "Валюта", language: "Язык",
     weight: "Вес с замком", value: "Стоимость металла", height: "Общая высота", open: "Просветы", g: "г", mm: "мм",
     estimate: "Вес рассчитан по 3D-модели, без потерь на литьё. Стоимость металла не равна цене готовой серьги: литьё, полировка, работа и наценка считаются отдельно.",

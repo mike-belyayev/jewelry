@@ -35,11 +35,21 @@ function init3d() {
   renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2)); renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
   scene = new THREE.Scene(); const pm = new THREE.PMREMGenerator(renderer); scene.environment = pm.fromScene(softbox(), 0.012).texture;
   camera = new THREE.PerspectiveCamera(24, 1, 1, 2000);
-  controls = new OrbitControls(camera, canvas); controls.enableDamping = true; controls.enablePan = false; controls.minDistance = 70; controls.maxDistance = 330; canvas.style.touchAction = "pan-y";
+  controls = new OrbitControls(camera, canvas); controls.enableDamping = true; controls.enablePan = false; controls.minDistance = 70; controls.maxDistance = 330; canvas.style.touchAction = ""; // style.css decides: the page scrolls past the small view, not the full one
   controls.addEventListener("change", () => { dirty = true; });
   loader = new GLTFLoader(); face("front", true);
   new ResizeObserver(() => { const w = box.clientWidth, h = box.clientHeight; if (!w || !h) return; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); dirty = true; }).observe(box);
   renderer.setAnimationLoop(() => { step(); controls.update(); if (dirty) { renderer.render(scene, camera); dirty = false; } });
+}
+// Fills the window with CSS, because iPhone browsers don't reliably offer the Fullscreen API for page elements.
+let pageY = 0;
+function full(on) {
+  if (on === box.classList.contains("full")) return;
+  if (on) pageY = scrollY;
+  box.classList.toggle("full", on);
+  for (let e = box; e !== document.body; e = e.parentElement) for (const s of e.parentElement.children) if (s !== e) s.inert = on;
+  const b = $("#full"); b.dataset.label = on ? "collapse" : "expand"; b.setAttribute("aria-label", t(b.dataset.label));
+  if (!on) scrollTo(0, pageY);
 }
 let anim = null;
 function face(which, now) {
@@ -113,6 +123,8 @@ function pick(d, focus) { if (d === S.design) return; S.design = d; history.repl
 $$("[role=tab]").forEach((b) => { b.onclick = () => pick(b.dataset.design); b.onkeydown = (e) => { if (e.key === "ArrowRight" || e.key === "ArrowLeft") { e.preventDefault(); pick(S.design === "hearts" ? "stars" : "hearts", true); } }; });
 addEventListener("hashchange", () => pick(location.hash.slice(1) === "stars" ? "stars" : "hearts"));
 $$("[data-lang]").forEach((b) => { b.onclick = () => { S.lang = b.dataset.lang; store.set("lang", S.lang); draw(); }; });
+$("#full").onclick = () => full(!box.classList.contains("full"));
+addEventListener("keydown", (e) => { if (e.key === "Escape") full(false); });
 $$("[data-face]").forEach((b) => { b.onclick = () => renderer && face(b.dataset.face); });
 $$("[data-cur]").forEach((c) => { c.onchange = () => { S.cur = c.value; store.set("cur", S.cur); draw(); }; });
 $("#alloy").onchange = (e) => { S.alloy = e.target.value; gold.color.set(ALLOYS[S.alloy].color); dirty = true; draw(); };
