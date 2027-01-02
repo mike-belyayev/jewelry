@@ -5,15 +5,17 @@ import { T, ALLOYS, PROBES, CURRENCIES } from "./data.js";
 
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const store = { get(k) { try { return localStorage.getItem(k); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch { /* private mode */ } } };
+const LOCALES = { ru: "ru-RU", en: "en-CA", tr: "tr-TR" };
 const S = {
-  lang: store.get("lang") || ((navigator.language || "").toLowerCase().startsWith("ru") ? "ru" : "en"),
+  lang: Object.hasOwn(LOCALES, store.get("lang") ?? "") ? store.get("lang") : "ru", // Russian until the visitor picks another language
   design: location.hash.slice(1) === "stars" ? "stars" : "hearts",
   size: 30, alloy: "585", qty: 1, cur: store.get("cur") || "CAD",
 };
 let models, prices;
 const t = (k) => T[S.lang][k] ?? T.en[k] ?? k;
-const num = (v, d) => v.toLocaleString(S.lang === "ru" ? "ru-RU" : "en-CA", { minimumFractionDigits: d, maximumFractionDigits: d });
-const money = (v, c = S.cur, d) => v.toLocaleString(S.lang === "ru" ? "ru-RU" : "en-CA", { style: "currency", currency: c, currencyDisplay: "code", maximumFractionDigits: d ?? (v >= 1000 ? 0 : 2), minimumFractionDigits: d ?? (v >= 1000 ? 0 : 2) });
+const num = (v, d) => v.toLocaleString(LOCALES[S.lang], { minimumFractionDigits: d, maximumFractionDigits: d });
+const money = (v, c = S.cur, d) => v.toLocaleString(LOCALES[S.lang], { style: "currency", currency: c, currencyDisplay: "code", maximumFractionDigits: d ?? (v >= 1000 ? 0 : 2), minimumFractionDigits: d ?? (v >= 1000 ? 0 : 2) });
+const pct = (v, d) => S.lang === "tr" ? `%${num(v, d)}` : `${num(v, d)}%`; // Turkish puts the sign first
 const OZ = 31.1034768;
 
 /* ---------- 3D view ---------- */
@@ -91,7 +93,7 @@ function draw() {
   const al = $("#alloy"); al.innerHTML = Object.keys(ALLOYS).map((k) => `<option value="${k}">${t("a" + k)}</option>`).join(""); al.value = S.alloy;
   $$("[data-cur]").forEach((c) => { c.innerHTML = CURRENCIES.map((k) => `<option value="${k}">${k} · ${new Intl.DisplayNames([S.lang], { type: "currency" }).of(k)}</option>`).join(""); c.value = S.cur; });
   const m = models.designs[S.design][S.size], g = grams(), metal = S.alloy === "925" ? "silver" : "gold", v = perGram(S.cur, +S.alloy, metal);
-  $("#weight").textContent = `${num(g, 1)} ${t("g")}`; $("#value").textContent = v ? money(v * g) : "—"; $("#height").textContent = `${num(m.height_mm, 1)} ${t("mm")}`; $("#open").textContent = `${m.open_pct}%`;
+  $("#weight").textContent = `${num(g, 1)} ${t("g")}`; $("#value").textContent = v ? money(v * g) : "—"; $("#height").textContent = `${num(m.height_mm, 1)} ${t("mm")}`; $("#open").textContent = pct(m.open_pct, 0);
   $("#sizeNote").textContent = t(S.size === 28 ? "coin" : "coin2");
   $("#files3d").innerHTML = [["step", "STEP"], ["stl", "STL"], ["obj", "OBJ"], ["fbx", "FBX"], ["glb", "GLB"]].map(row).join("");
   $("#files2d").innerHTML = [["pdf", "PDF"], ["dxf", "DXF"], ["svg", "SVG"], ["solid", "SVG"], ["png", "PNG"]].map(row).join("");
@@ -101,10 +103,10 @@ function draw() {
 }
 function row([k, ext]) { const extra = k === "obj" ? ` <a class="mtl" href="${file("mtl")}" download>MTL</a>` : ""; return `<li><a href="${file(k)}" download><b>${ext}</b><span>${t("f_" + k)}</span></a>${extra}</li>`; }
 function drawPrices() {
-  $("#probes tbody").innerHTML = PROBES.map(([p, k, note]) => { const x = perGram(S.cur, p); return `<tr class="${String(p) === S.alloy ? "on" : ""}"><th scope="row">${p}${note ? `<small>${t(note)}</small>` : ""}</th><td>${k}</td><td>${num(p / 10, 1)}%</td><td>${x ? money(x, S.cur, 2) : "—"}</td></tr>`; }).join("");
+  $("#probes tbody").innerHTML = PROBES.map(([p, k, note]) => { const x = perGram(S.cur, p); return `<tr class="${String(p) === S.alloy ? "on" : ""}"><th scope="row">${p}${note ? `<small>${t(note)}</small>` : ""}</th><td>${k}</td><td>${pct(p / 10, 1)}</td><td>${x ? money(x, S.cur, 2) : "—"}</td></tr>`; }).join("");
   $("#fx tbody").innerHTML = CURRENCIES.map((c) => { const f = (p) => { const x = perGram(c, p); return x ? num(x, x >= 1000 ? 0 : 2) : "—"; }; const oz = prices?.rates[c] ? num(prices.gold * prices.rates[c], 0) : "—"; return `<tr class="${c === S.cur ? "on" : ""}"><th scope="row">${c}</th><td>${f(585)}</td><td>${f(750)}</td><td>${f(999)}</td><td>${oz}</td></tr>`; }).join("");
   const st = $("#stamp"); if (!prices) { st.textContent = t("noPrice"); return; }
-  const when = new Date(prices.at).toLocaleString(S.lang === "ru" ? "ru-RU" : "en-CA", { dateStyle: "medium", timeStyle: "short" }); st.textContent = `${t(prices.live ? "live" : "saved")} ${when}`; st.classList.toggle("old", !prices.live);
+  const when = new Date(prices.at).toLocaleString(LOCALES[S.lang], { dateStyle: "medium", timeStyle: "short" }); st.textContent = `${t(prices.live ? "live" : "saved")} ${when}`; st.classList.toggle("old", !prices.live);
 }
 async function json(u) { const c = new AbortController(), h = setTimeout(() => c.abort(), 9000); try { const r = await fetch(u, { signal: c.signal, cache: "no-store" }); if (!r.ok) throw new Error(r.status); return await r.json(); } finally { clearTimeout(h); } }
 async function loadPrices() {

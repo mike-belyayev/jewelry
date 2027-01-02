@@ -1,7 +1,11 @@
 @font-face{font-family:Golos;src:url(fonts/golos-cyr.woff2) format("woff2");font-weight:400 700;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
 @font-face{font-family:Golos;src:url(fonts/golos-lat.woff2) format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:Golos;src:url(fonts/golos-tr.woff2) format("woff2");font-weight:400 700;font-display:swap;unicode-range:U+011E-011F,U+0130,U+015E-015F,U+20BA}
 @font-face{font-family:Prata;src:url(fonts/prata-cyr.woff2) format("woff2");font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
 @font-face{font-family:Prata;src:url(fonts/prata-lat.woff2) format("woff2");font-display:swap}
+/* Prata has no Turkish letters, so Turkish headings use Playfair Display. */
+@font-face{font-family:Playfair;src:url(fonts/playfair-lat.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Playfair;src:url(fonts/playfair-tr.woff2) format("woff2");font-display:swap;unicode-range:U+011E-011F,U+0130,U+015E-015F}
 :root{--bg:#eef1ef;--card:#fff;--ink:#17211e;--soft:#53625d;--line:#cbd4d0;--deep:#1d2f2a;--red:#a3261f;--on:#f7e9e7;color-scheme:light}
 @media(prefers-color-scheme:dark){:root{--bg:#121816;--card:#1b2421;--ink:#e9efec;--soft:#a3b1ac;--line:#34423d;--deep:#0d1412;--red:#f0897f;--on:#3a2220;color-scheme:dark}}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.5 Golos,system-ui,sans-serif}
@@ -30,3 +34,4 @@ dl{display:grid;grid-template-columns:1fr 1fr;gap:.9rem 1rem;margin:0;padding:1r
 table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:.92rem}th,td{text-align:right;padding:.55rem .25rem;border-bottom:1px solid var(--line);vertical-align:top}th:first-child{text-align:left}thead th{font-weight:400;color:var(--soft);font-size:.82rem;vertical-align:bottom}tbody th{font-weight:600}th small{font-weight:400;font-size:.76rem}.on>*{background:var(--on)}#gold>small{margin-top:1rem}
 footer{padding-block:1.5rem 2.5rem;color:var(--soft);font-size:.86rem}
 @media(min-width:56rem){.work{grid-template-columns:1.25fr 1fr}#stage{height:min(76vh,680px)}.cols{grid-template-columns:1fr 1fr;gap:2.5rem}.tabs button{font-size:1.2rem}}
+html:lang(tr) :is(h1,h2,.big dd){font-family:Playfair,Georgia,serif;font-variant-numeric:lining-nums}
